@@ -11,22 +11,30 @@ class MovieModel {
     required this.id,
     required this.title,
     required this.posterPath,
+    required this.popularity,
+    required this.release_date,
   });
 
   int id;
   String title;
   String posterPath;
+  double popularity;
+  String release_date;
 
   factory MovieModel.fromJson(Map<String, dynamic> json) => MovieModel(
     id: json["id"],
     title: json["title"] ?? '',
     posterPath: json["poster_path"] ?? '',
+    popularity: (json["popularity"] ?? 0).toDouble(),
+    release_date: json["release_date"] ?? '',
   );
 
   Map<String, dynamic> toJson() => {
     "id": id,
     "title": title,
     "poster_path": posterPath,
+    "popularity": popularity,
+    "release_date": release_date,
   };
 }
 

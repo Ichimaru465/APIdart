@@ -13,6 +13,8 @@ class MovieDetailModel {
     required this.title,
     required this.overview,
     required this.voteAverage,
+    required this.popularity,
+    required this.release_date,
   });
 
   String backdropPath;
@@ -20,6 +22,8 @@ class MovieDetailModel {
   String title;
   String overview;
   double voteAverage;
+  double popularity;
+  String release_date;
 
   factory MovieDetailModel.fromJson(Map<String, dynamic> json) =>
       MovieDetailModel(
@@ -28,6 +32,8 @@ class MovieDetailModel {
         title: json["title"] ?? '',
         overview: json["overview"] ?? '',
         voteAverage: (json["vote_average"] ?? 0).toDouble(),
+        popularity: (json["popularity"] ?? 0).toDouble(),
+        release_date: json["release_date"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -36,6 +42,9 @@ class MovieDetailModel {
     "title": title,
     "overview": overview,
     "vote_average": voteAverage,
+    "release_date": release_date, 
+    "popularity": popularity,
+    "release_date": release_date,
   };
 }
 

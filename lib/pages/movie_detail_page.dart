@@ -68,6 +68,7 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
               backdropPath: backdropPath,
               posterPath: posterPath,
               title: title,
+              popularity: _movieDetail!.popularity,
             ),
             const SizedBox(height: 16),
             TitleDescriptionWidget(
@@ -80,6 +81,16 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
               description:
               "${_movieDetail!.voteAverage.toStringAsFixed(1)} / 10",
             ),
+            const SizedBox(height: 12),
+            TitleDescriptionWidget(
+              title: "Popularidad",
+              description: _movieDetail!.popularity.toStringAsFixed(1),
+            ),
+            const SizedBox(height: 12),
+            TitleDescriptionWidget(
+              title: "Fecha de estreno",
+              description: _movieDetail!.release_date,
+            ),
           ],
         ),
       ),
@@ -91,12 +102,14 @@ class _HeaderImage extends StatelessWidget {
   final String backdropPath;
   final String posterPath;
   final String title;
+  final double popularity;
 
   const _HeaderImage({
     Key? key,
     required this.backdropPath,
     required this.posterPath,
     required this.title,
+    required this.popularity,
   }) : super(key: key);
 
   @override
